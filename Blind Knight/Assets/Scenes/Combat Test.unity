@@ -542,7 +542,7 @@ Transform:
   m_GameObject: {fileID: 60265576}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.85, z: -8.14}
+  m_LocalPosition: {x: 0, y: 0.851, z: -8.14}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -607,6 +607,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxValue: 100
   currentValue: 100
+  hurtAudio: {fileID: 8300000, guid: e9ceb55d69ab95842a03573f4b39c1f8, type: 3}
+  loseAudio: {fileID: 8300000, guid: aae3e1b3ed02dc647b42bebbf69f89b2, type: 3}
+  startingPotions: 3
 --- !u!95 &60265583
 Animator:
   serializedVersion: 7
@@ -1603,7 +1606,7 @@ Transform:
   m_GameObject: {fileID: 847855773}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.15, y: 0.85, z: -8.14}
+  m_LocalPosition: {x: 1.15, y: 0.897, z: -8.14}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1624,6 +1627,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxValue: 100
   currentValue: 100
+  winAudio: {fileID: 0}
 --- !u!114 &847855777
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1636,8 +1640,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9028f411826360448bccc7715403aac4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatController
-  timeToBreakPosture: 2.5
-  timeToAttack: 4
   breakPostureAudio: {fileID: 8300000, guid: c3c05af97c24d6b438dfd6aa1c312b4b, type: 3}
   attackAudio: {fileID: 8300000, guid: 205022e5b13f6674d9861a9047896acd, type: 3}
 --- !u!1 &929492331
@@ -2490,6 +2492,8 @@ GameObject:
   - component: {fileID: 1452204126}
   - component: {fileID: 1452204127}
   - component: {fileID: 1452204128}
+  - component: {fileID: 1452204130}
+  - component: {fileID: 1452204129}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -2541,6 +2545,131 @@ MonoBehaviour:
   uiHandler: {fileID: 445679300}
   player: {fileID: 60265576}
   enemy: {fileID: 847855773}
+  returnToMapDelay: 2
+--- !u!114 &1452204129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452204124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fd6edfd3c3f5ea418acac190f26e6de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TurnBasedCombatManager
+  playerCombat: {fileID: 60265579}
+  playerStats: {fileID: 60265582}
+  enemyHealth: {fileID: 847855776}
+  enemyCombat: {fileID: 847855777}
+  announcer: {fileID: 1452204130}
+  potionHealAmount: 40
+  potionConsumesTurn: 1
+  minEventsPerRound: 2
+  maxEventsPerRound: 3
+  enemyAttackChance: 0.5
+  delayBetweenEvents: 0.8
+  hurtFeedbackPause: 0.6
+  eventTimeoutMargin: 1.5
+  enemyAttackText: Enemy attacks! Defend!
+  enemyOpeningText: Enemy is open! Attack!
+  criticalThreshold: 0.3
+  woundedThreshold: 0.6
+  maxPotionBeeps: 5
+  defeatDelay: 2
+  restartOnDefeat: 1
+  onVictory:
+    m_PersistentCalls:
+      m_Calls: []
+  onDefeat:
+    m_PersistentCalls:
+      m_Calls: []
+  confirmKey: 13
+  confirmKeyAlt: 271
+  statusKey: 104
+  repeatKey: 114
+--- !u!114 &1452204130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452204124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02076f53e3ee5154dade68102614ff96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatAudioAnnouncer
+  cues:
+  - cue: 0
+    clip: {fileID: 8300000, guid: fc3a614a6dd2330448e7ba742d9095d6, type: 3}
+    spokenText: 
+  - cue: 1
+    clip: {fileID: 8300000, guid: cb647def6f13f04468df6e21adca207b, type: 3}
+    spokenText: 
+  - cue: 2
+    clip: {fileID: 8300000, guid: 39af1fe41b466ac4abb326a4bebc81ed, type: 3}
+    spokenText: 
+  - cue: 3
+    clip: {fileID: 8300000, guid: c50008757a98f0f42982c49ffc934726, type: 3}
+    spokenText: 
+  - cue: 4
+    clip: {fileID: 8300000, guid: 4b194703b04b4c94895c38d54d80e228, type: 3}
+    spokenText: 
+  - cue: 5
+    clip: {fileID: 8300000, guid: acec9f83cc31d6149966ef014b8f7149, type: 3}
+    spokenText: 
+  - cue: 6
+    clip: {fileID: 8300000, guid: 599a5604042539d40879e2d367a031f3, type: 3}
+    spokenText: 
+  - cue: 7
+    clip: {fileID: 8300000, guid: 5960b56cce7f1ee4b9097915f243bd32, type: 3}
+    spokenText: 
+  - cue: 8
+    clip: {fileID: 8300000, guid: bc4664d43081cc74e8cfe8effd192481, type: 3}
+    spokenText: 
+  - cue: 9
+    clip: {fileID: 8300000, guid: 108c732edb6a145488b6b025e727a796, type: 3}
+    spokenText: 
+  - cue: 10
+    clip: {fileID: 8300000, guid: 1023dfa6004310743a6a8cec1e0a221a, type: 3}
+    spokenText: 
+  - cue: 11
+    clip: {fileID: 8300000, guid: 8d8880a2bc475a544ad3a0a5e23b4db0, type: 3}
+    spokenText: 
+  - cue: 12
+    clip: {fileID: 8300000, guid: 07365b7b5d1cb01489ff9ad140a7b940, type: 3}
+    spokenText: 
+  - cue: 13
+    clip: {fileID: 8300000, guid: 2e577542e4823834ca3abe22a4f03a26, type: 3}
+    spokenText: 
+  - cue: 14
+    clip: {fileID: 8300000, guid: 58ae09025b9452147bef56bde7c18823, type: 3}
+    spokenText: 
+  - cue: 15
+    clip: {fileID: 8300000, guid: 87f6aa1153cff794391ed212ebbb08e8, type: 3}
+    spokenText: 
+  - cue: 16
+    clip: {fileID: 8300000, guid: 26c39515f0219b94abb99bc0f4c1bb44, type: 3}
+    spokenText: 
+  - cue: 17
+    clip: {fileID: 8300000, guid: e28a0a3a6ccaa104883dd2f85d255593, type: 3}
+    spokenText: 
+  - cue: 18
+    clip: {fileID: 8300000, guid: 825de6372f0613444a8922a44914eefa, type: 3}
+    spokenText: 
+  - cue: 19
+    clip: {fileID: 8300000, guid: d82d9bf3ca61d6445ba5636fb7909fa8, type: 3}
+    spokenText: 
+  - cue: 20
+    clip: {fileID: 8300000, guid: d3d36c63c67ce634aa99442799ee342a, type: 3}
+    spokenText: 
+  - cue: 21
+    clip: {fileID: 8300000, guid: c5d2cac1dff7d8b478fa2b7da91a3076, type: 3}
+    spokenText: 
+  textOnlyWait: 0.6
+  maxWaitPerCue: 5
+  logSpokenText: 0
 --- !u!1001 &1487786596
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3328,19 +3457,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cc47d7bb2169da4681c5d865d901a40, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.9387404
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cc47d7bb2169da4681c5d865d901a40, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cc47d7bb2169da4681c5d865d901a40, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 0.34462538
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cc47d7bb2169da4681c5d865d901a40, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cc47d7bb2169da4681c5d865d901a40, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3348,7 +3477,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cc47d7bb2169da4681c5d865d901a40, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 40.318
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cc47d7bb2169da4681c5d865d901a40, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z

@@ -39,12 +39,14 @@ public class GameManager : MonoBehaviour
 
     [SerializeField]
     private GameObject player;
-    
-    public GameObject       CurrentEnemy { get; set; }
-    public GameObject       Player { get { return player; } }
-    public float            SavedPlayerHealth { get; set; }
-    public Vector3          SavedPlayerPosition { get; set; }
-    public List<string>     ClearedEventsIds { get; set; } = new();
+
+    public GameObject CurrentEnemy { get; set; }
+    public GameObject Player { get { return player; } }
+    public float SavedPlayerHealth { get; set; }
+    /// <summary>Potions carried between scenes. -1 means "nothing saved yet".</summary>
+    public int SavedPotions { get; set; } = -1;
+    public Vector3 SavedPlayerPosition { get; set; }
+    public List<string> ClearedEventsIds { get; set; } = new();
 
     private void OnEnable()
     {

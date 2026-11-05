@@ -5012,6 +5012,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxValue: 100
   currentValue: 80
+  hurtAudio: {fileID: 0}
+  loseAudio: {fileID: 0}
+  startingPotions: 0
 --- !u!1001 &877411529
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8649,7 +8652,7 @@ MonoBehaviour:
   damageUpClip: {fileID: 0}
   combatClip: {fileID: 8300000, guid: 6d8f77a82ad95fe4584984be7a46a2da, type: 3}
   dialogueClip: {fileID: 0}
-  _event: 0
+  _event: 3
   combatSceneIdx: 1
   dialogue: {fileID: 0}
   dialogueConversationID: 1

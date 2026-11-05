@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -87,9 +88,25 @@ public class CombatManager : MonoBehaviour
         SceneManager.LoadScene(0);
     }
 
+    [Header("Win Feedback")]
+    [Tooltip("Seconds to wait before leaving the combat scene so the win sound can finish.")]
+    [SerializeField] private float returnToMapDelay = 2f;
+
+    private bool returningToMap;
+
     public void ReturnToMap()
     {
+        if (returningToMap)
+            return;
+
+        returningToMap = true;
         GameManager.Instance.SavedPlayerHealth = playerStats.CurrentValue;
+        StartCoroutine(ReturnToMapRoutine());
+    }
+
+    private IEnumerator ReturnToMapRoutine()
+    {
+        yield return new WaitForSeconds(returnToMapDelay);
         SceneManager.LoadScene(0);
     }
 }

@@ -5,6 +5,9 @@ public class EnemyHealth : ValueBase, IDamageable
 {
     public Action<float, float> OnValueChangedEnemy;
 
+    [Header("Audio Feedback")]
+    [SerializeField] private AudioClip winAudio;
+
     private void Start()
     {
         AddHP(maxValue);
@@ -39,6 +42,9 @@ public class EnemyHealth : ValueBase, IDamageable
     private void KillEnemy()
     {
         // Death logic
+        if (winAudio != null)
+            AudioManager.Instance.PlaySound(winAudio);
+
         GameManager.Instance.CurrentEnemy = null;
         gameObject.SetActive(false);
         CombatManager.Instance.ReturnToMap();

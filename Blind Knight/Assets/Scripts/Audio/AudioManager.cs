@@ -32,7 +32,7 @@ public class AudioManager : MonoBehaviour
     }
 
     private void Start()
-    {          
+    {
         if (sceneMusic != null)
             PlayMusic(sceneMusic);
     }
@@ -47,6 +47,9 @@ public class AudioManager : MonoBehaviour
 
     public void PlaySound(AudioClip audio)
     {
+        if (audio == null)
+            return;
+
         AudioSource audioSource;
         CheckForFreeAudioSource(out audioSource);
 
@@ -54,7 +57,7 @@ public class AudioManager : MonoBehaviour
         {
             audioSource = CreateNewAudioSource();
         }
-            audioSource.PlayOneShot(audio);
+        audioSource.PlayOneShot(audio);
     }
 
     public void PlayMusic(AudioClip audio)

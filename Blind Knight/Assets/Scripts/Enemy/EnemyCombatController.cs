@@ -1,77 +1,34 @@
-using System;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Rendering;
 
+/// <summary>
+/// Enemy audio cues for the turn-based combat.
+/// The enemy no longer acts on its own timer: TurnBasedCombatManager decides when it attacks
+/// or leaves an opening, and calls these methods to play the matching warning sound.
+/// </summary>
 public class EnemyCombatController : MonoBehaviour
 {
-    private enum DesiredAction { Break = 0, Attack = 1}
-
-
-    [SerializeField]
-    private float timeToBreakPosture = 2.5f;
-    [SerializeField]
-    private float timeToAttack = 4f;
-
     [SerializeField]
     private AudioClip breakPostureAudio;
     [SerializeField]
     private AudioClip attackAudio;
 
-    private float timer;
-    private DesiredAction desiredAction;
-    private float currentActionTime;
-
-    private void Start()
+    /// <summary>Warning sound: the enemy is attacking, the player must defend.</summary>
+    public void PlayAttackCue()
     {
-        ChooseNextAction();
+        Debug.Log("Enemy is attacking! defend!!!!");
+        PlaySound(attackAudio);
     }
 
-    private void Update()
+    /// <summary>Warning sound: the enemy left an opening, the player must attack.</summary>
+    public void PlayBreakPostureCue()
     {
-        timer += Time.deltaTime;
-
-        if (timer >= currentActionTime)
-        {
-            DoAction();
-            ChooseNextAction();
-            timer = 0f;
-        }
+        Debug.Log("Enemy broke posture! Attack it!!!!");
+        PlaySound(breakPostureAudio);
     }
 
-    private void DoAction()
+    private void PlaySound(AudioClip clip)
     {
-        switch (desiredAction)
-        {
-            case DesiredAction.Attack:
-                AudioManager.Instance.PlaySound(attackAudio);
-                Debug.Log("Enemy is attacking! defend!!!!");
-                CombatManager.Instance.Player.GetComponent<PlayerCombatController>()._DefenseWindow?.OpenWindow();
-                break;
-
-            case DesiredAction.Break:
-                AudioManager.Instance.PlaySound(breakPostureAudio);
-                Debug.Log("Enemy broke posture! Attack it!!!!");
-                CombatManager.Instance.Player.GetComponent<PlayerCombatController>()._AttackWindow?.OpenWindow();
-                break;
-        }
-
-    }
-
-    private void ChooseNextAction()
-    {
-        int actionValue = UnityEngine.Random.Range(0, Enum.GetNames(typeof(DesiredAction)).Length);
-        desiredAction = (DesiredAction)actionValue;
-
-        switch (desiredAction)
-        {
-            case DesiredAction.Attack:
-                currentActionTime = timeToAttack;
-                break;
-
-            case DesiredAction.Break:
-                currentActionTime = timeToBreakPosture;
-                break;
-        }
+        if (clip != null)
+            AudioManager.Instance.PlaySound(clip);
     }
 }

@@ -34,20 +34,7 @@ public class PlayerCombatController : MonoBehaviour
 
     private void Update()
     {
-        if (_attackWindow == null)
-        {
-            Debug.Log($"o attack window ficou null... tempo: {Time.time}");
-        }
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            if (playerStats.Potions > 0)
-            {
-                playerStats.AddHP(50);
-                playerStats.AddPotions(-1);
-            }
-        }
-
-
+        // Potions are now used from the combat menu (TurnBasedCombatManager).
         HandleInput();
     }
 
