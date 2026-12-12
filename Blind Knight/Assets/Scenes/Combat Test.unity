@@ -607,7 +607,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxValue: 100
   currentValue: 100
-  hurtAudio: {fileID: 8300000, guid: e9ceb55d69ab95842a03573f4b39c1f8, type: 3}
+  hurtAudio: {fileID: 8300000, guid: 9b0454ab6243cfa4ca00d23883802b4c, type: 3}
   loseAudio: {fileID: 8300000, guid: aae3e1b3ed02dc647b42bebbf69f89b2, type: 3}
   startingPotions: 3
 --- !u!95 &60265583
@@ -1627,7 +1627,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxValue: 100
   currentValue: 100
-  winAudio: {fileID: 0}
+  winAudio: {fileID: 8300000, guid: d82d9bf3ca61d6445ba5636fb7909fa8, type: 3}
 --- !u!114 &847855777
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1849,7 +1849,6 @@ GameObject:
   - component: {fileID: 1034373194}
   - component: {fileID: 1034373193}
   - component: {fileID: 1034373192}
-  - component: {fileID: 1034373191}
   m_Layer: 0
   m_Name: Capsule
   m_TagString: Untagged
@@ -1857,29 +1856,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!136 &1034373191
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1034373190}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1034373192
 MeshRenderer:
   m_ObjectHideFlags: 0
